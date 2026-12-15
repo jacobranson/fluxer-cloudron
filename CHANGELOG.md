@@ -1,3 +1,6 @@
+[1.1.0]
+* Update Fluxer to 2026.1215.42847
+
 [1.0.0]
 * Initial release, packaging Fluxer 2026.1213.174433
 * Uses Cloudron's PostgreSQL, email, TURN and single sign-on
