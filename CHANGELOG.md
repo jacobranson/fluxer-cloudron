@@ -1,3 +1,6 @@
+[1.6.0]
+* Update Fluxer to 2026.1220.24258
+
 [1.5.0]
 * Update Fluxer to 2026.1219.53529
 
