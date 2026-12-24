@@ -1,6 +1,6 @@
 # Unofficial Cloudron package for Fluxer, built on the official single-container image.
 # To update Fluxer, bump this tag (and upstreamVersion in CloudronManifest.json).
-FROM ghcr.io/fluxerapp/fluxer:2026.1222.183518
+FROM ghcr.io/fluxerapp/fluxer:2026.1223.200053
 
 USER root
 RUN mkdir -p /app/pkg
