@@ -77,13 +77,41 @@ fi
 
 # --- Local overrides --------------------------------------------------------------
 # Any Fluxer setting can be added to /app/data/cloudron.env (KEY=value lines);
-# it is read last, so it wins over everything above.
+# it is read last, so it wins over everything above. Fluxer's own user can write
+# to /app/data and this script runs as root, so the file is read as plain text,
+# never run, and only Fluxer's settings are accepted (`fluxerd print-env --catalog`).
+load_overrides() {
+    local line key value n=0
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        n=$((n + 1))
+        line="${line%$'\r'}"
+        [[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
+        if [[ ! "$line" =~ ^[[:space:]]*(export[[:space:]]+)?([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]]; then
+            echo "    Line $n ignored: not KEY=value"
+            continue
+        fi
+        key="${BASH_REMATCH[2]}"
+        value="${BASH_REMATCH[3]}"
+        case "$key" in
+            FLUXER_* | LIVEKIT_API_KEY | LIVEKIT_API_SECRET | MEILI_MASTER_KEY | \
+                HTTP_PROXY | HTTPS_PROXY | NO_PROXY | LOG_LEVEL | LOGGER_LEVEL | RUST_LOG | \
+                DISCOVERY_REFRESH_INTERVAL_MS) ;;
+            *)
+                echo "    Line $n ignored: $key is not a Fluxer setting"
+                continue
+                ;;
+        esac
+        # Trim trailing spaces, then one pair of surrounding quotes.
+        value="${value%"${value##*[![:space:]]}"}"
+        if [[ "$value" =~ ^\"(.*)\"$ || "$value" =~ ^\'(.*)\'$ ]]; then
+            value="${BASH_REMATCH[1]}"
+        fi
+        export "$key=$value"
+    done <"$1"
+}
 if [[ -f /app/data/cloudron.env ]]; then
     echo "==> Loading /app/data/cloudron.env"
-    set -a
-    # shellcheck disable=SC1091
-    source /app/data/cloudron.env
-    set +a
+    load_overrides /app/data/cloudron.env
 fi
 
 echo "==> Starting Fluxer"

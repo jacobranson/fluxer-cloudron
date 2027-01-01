@@ -33,6 +33,8 @@ Requires Cloudron 10 or later, and about 3 GB of memory for the app.
 
 Any other [Fluxer setting](https://docs.fluxer.com/operator/settings/) can go in
 `/app/data/cloudron.env` as `KEY=value` lines; it is read last, so it overrides the package.
+It is plain text, not a shell script: `$` and spaces need no escaping, and quotes around a value
+are optional. Lines that aren't Fluxer settings are ignored, with a note in the app's log.
 
 After installing, open the app's Terminal and run `fluxerd setup-token` to get the token the
 setup wizard asks for.
@@ -49,6 +51,9 @@ Everything is automated with GitHub Actions:
 2. **Promote** (daily): `scripts/promote.py` picks the newest testing version that has been
    out for at least two days and marks it **published**. Installs following the versions URL
    then update to it. Fluxer releases several times a day, so in-between versions are skipped.
+
+If either fails, it opens a GitHub issue, or comments on the one that's already open. Pull requests
+run the same tests as Release.
 
 Both workflows can be run by hand from the Actions tab: Release takes a specific Fluxer
 version, Promote a shorter soak time.

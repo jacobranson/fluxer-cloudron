@@ -102,6 +102,14 @@ if [[ -n "$previous" ]]; then
     docker stop -t 60 "$name" >/dev/null
     docker rm "$name" >/dev/null
 fi
+
+# Settings a shell would choke on or expand, and one that must not get through.
+docker run --rm -i -v "$name-data:/app/data" --entrypoint sh "$image" -c 'cat > /app/data/cloudron.env' <<'EOF'
+# Smoke test
+FLUXER_EMAIL_FROM_NAME=Smoke $HOME $(id) & Test
+FLUXER_SSO_DISPLAY_NAME="Two words"
+SMOKE_NOT_A_SETTING=1
+EOF
 start_app "$image"
 
 echo "==> Checking endpoints"
@@ -125,11 +133,18 @@ EOF
 
 # The dummy issuer can't be reached, so Fluxer reports SSO as unavailable;
 # check that start.sh handed the settings to fluxerd instead.
-sso_env=$(docker exec -u 65532:65532 "$name" sh -c 'for f in /proc/[0-9]*/environ; do { tr "\0" "\n" < "$f"; } 2>/dev/null; done' | sort -u)
+app_env=$(docker exec -u 65532:65532 "$name" sh -c 'for f in /proc/[0-9]*/environ; do { tr "\0" "\n" < "$f"; } 2>/dev/null; done; true' | sort -u)
 for want in FLUXER_SSO_ENABLED=true FLUXER_SSO_ISSUER=https://auth.smoke.test/openid; do
-    grep -qx "$want" <<<"$sso_env" || fail "fluxerd did not get $want"
+    grep -qx "$want" <<<"$app_env" || fail "fluxerd did not get $want"
 done
 echo "    ok   single sign-on settings passed to fluxerd"
+
+for want in 'FLUXER_EMAIL_FROM_NAME=Smoke $HOME $(id) & Test' 'FLUXER_SSO_DISPLAY_NAME=Two words'; do
+    grep -qxF "$want" <<<"$app_env" || fail "cloudron.env was not read as plain text: no $want"
+done
+[[ "$(docker logs "$name" 2>&1)" == *"SMOKE_NOT_A_SETTING is not a Fluxer setting"* ]] \
+    || fail "cloudron.env accepted something that is not a Fluxer setting"
+echo "    ok   cloudron.env read as plain text"
 
 if docker exec "$name" sh -c 'test -d /app/data/postgres'; then
     fail "bundled PostgreSQL started instead of the addon database"

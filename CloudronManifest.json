@@ -5,7 +5,7 @@
   "description": "file://DESCRIPTION.md",
   "postInstallMessage": "file://POSTINSTALL.md",
   "changelog": "file://CHANGELOG.md",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "upstreamVersion": "2026.1231.64307",
   "website": "https://fluxer.com",
   "documentationUrl": "https://docs.fluxer.com/operator/",
