@@ -61,6 +61,9 @@ Only add published versions to `CloudronVersions.json`. Cloudron offers installs
 in the file whatever its state, and never installs a testing version automatically, so one testing
 version holds up every update after it.
 
+Never remove a version from the file either: installs still on it would no longer be offered any
+updates.
+
 If a release is bad, publish a fixed one if you can. To withdraw it instead, run
 `cloudron versions revoke --version <version>`, then commit and push `CloudronVersions.json`.
 Installs already on a revoked version keep running but are no longer offered updates.
