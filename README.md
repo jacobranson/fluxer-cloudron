@@ -48,15 +48,17 @@ Everything is automated with GitHub Actions:
    started the way Cloudron would start it by `scripts/smoke-test.sh`, both as a fresh install
    and as an update from the last published version, pushed to
    `ghcr.io/jacobranson/fluxer-cloudron`, and added to `CloudronVersions.json` as **testing**.
-2. **Promote** (daily): `scripts/promote.py` picks the newest testing version that has been
-   out for at least two days and marks it **published**. Installs following the versions URL
-   then update to it. Fluxer releases several times a day, so in-between versions are skipped.
+2. **Promote** (weekly, on Tuesdays): `scripts/promote.py` picks the newest testing version
+   that has been out for at least two days and marks it **published**. Installs following the
+   versions URL then update to it. Fluxer releases several times a day, so in-between versions
+   are skipped. For an urgent fix, run Promote by hand.
 
 If either fails, it opens a GitHub issue, or comments on the one that's already open. Pull requests
 run the same tests as Release.
 
 Both workflows can be run by hand from the Actions tab: Release takes a specific Fluxer
-version, Promote a shorter soak time.
+version, Promote a shorter soak time. Release refuses a Fluxer version older than the packaged one
+unless you tick the box to allow it, because installs would be moved back to older software.
 
 To keep a bad testing version from being published, add it to `blocked-versions.txt` on `main`.
 Later versions aren't blocked, so list each one that has the problem.
