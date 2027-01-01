@@ -56,3 +56,19 @@ jobs:
           git add CloudronVersions.json
           git commit -m "Publish $VERSION"
           git push
+
+  report:
+    needs: promote
+    # Not failure(): a job that hits its time limit counts as cancelled.
+    if: always() && needs.promote.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open or update an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/report-failure.sh

@@ -1,0 +1,45 @@
+# On pull requests: build the package and run the same tests as release.yml.
+name: Test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/fluxer-cloudron
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: fluxer-cloudron:test
+          cache-from: type=gha
+
+      - name: Smoke test
+        run: scripts/smoke-test.sh fluxer-cloudron:test
+
+      - name: Update test
+        run: |
+          previous=$(python3 scripts/last-published.py)
+          if [[ -z "$previous" ]]; then
+            echo "Nothing published yet; no update to test"
+          else
+            scripts/smoke-test.sh fluxer-cloudron:test "$IMAGE:$previous"
+          fi

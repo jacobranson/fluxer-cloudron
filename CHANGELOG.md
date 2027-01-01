@@ -1,3 +1,6 @@
+[1.14.1]
+* Read /app/data/cloudron.env as plain KEY=value lines instead of running it as a shell script. Values can now contain spaces and $, but shell features such as $VARIABLES no longer work, and only Fluxer settings are accepted
+
 [1.14.0]
 * Update Fluxer to 2026.1231.64307
 
