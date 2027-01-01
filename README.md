@@ -41,31 +41,29 @@ setup wizard asks for.
 
 ## How releases work
 
-Everything is automated with GitHub Actions:
+The **Release** workflow runs every Tuesday. If Fluxer has a newer release:
 
-1. **Release** (daily): if Fluxer has a newer release, `scripts/bump.py` updates the
-   base image tag and bumps the package's minor version. The image is built for amd64,
-   started the way Cloudron would start it by `scripts/smoke-test.sh`, both as a fresh install
-   and as an update from the last published version, pushed to
-   `ghcr.io/jacobranson/fluxer-cloudron`, and added to `CloudronVersions.json` as **testing**.
-2. **Promote** (weekly, on Tuesdays): `scripts/promote.py` picks the newest testing version
-   that has been out for at least two days and marks it **published**. Installs following the
-   versions URL then update to it. Fluxer releases several times a day, so in-between versions
-   are skipped. For an urgent fix, run Promote by hand.
+1. `scripts/bump.py` updates the base image tag and bumps the package's minor version.
+2. The image is built for amd64 and `scripts/smoke-test.sh` starts it the way Cloudron would,
+   both as a fresh install and as an update from the last published version.
+3. If both tests pass, the image is pushed to `ghcr.io/jacobranson/fluxer-cloudron` and the
+   version is published in `CloudronVersions.json`. Installs following the versions URL then
+   update to it.
 
-If either fails, it opens a GitHub issue, or comments on the one that's already open. Pull requests
-run the same tests as Release.
+If it fails, nothing is published and it opens a GitHub issue, or comments on the one that's
+already open. Pull requests run the same tests.
 
-Both workflows can be run by hand from the Actions tab: Release takes a specific Fluxer
-version, Promote a shorter soak time. Release refuses a Fluxer version older than the packaged one
-unless you tick the box to allow it, because installs would be moved back to older software.
+For an urgent update, run Release by hand from the Actions tab; it can also take a specific Fluxer
+version. It refuses one older than the packaged version unless you tick the box to allow it,
+because installs would be moved back to older software.
 
-To keep a bad testing version from being published, add it to `blocked-versions.txt` on `main`.
-Later versions aren't blocked, so list each one that has the problem.
+Only add published versions to `CloudronVersions.json`. Cloudron offers installs the next version
+in the file whatever its state, and never installs a testing version automatically, so one testing
+version holds up every update after it.
 
-To withdraw a published release: `cloudron versions revoke --version <version>`, then commit and push
-`CloudronVersions.json`. Installs that already updated keep running; Cloudron backed them up
-before the update.
+If a release is bad, publish a fixed one if you can. To withdraw it instead, run
+`cloudron versions revoke --version <version>`, then commit and push `CloudronVersions.json`.
+Installs already on a revoked version keep running but are no longer offered updates.
 
 For a package-only fix, edit the files, bump the patch version in `CloudronManifest.json`, add a
 `CHANGELOG.md` entry and run the Release workflow; it releases any manifest version that is not
