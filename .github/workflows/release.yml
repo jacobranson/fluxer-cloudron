@@ -78,6 +78,18 @@ jobs:
         if: steps.bump.outputs.needed == 'true'
         run: scripts/smoke-test.sh "$IMAGE:${{ steps.bump.outputs.version }}"
 
+      - name: Update test
+        if: steps.bump.outputs.needed == 'true'
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          previous=$(python3 scripts/last-published.py)
+          if [[ -z "$previous" ]]; then
+            echo "Nothing published yet; no update to test"
+          else
+            scripts/smoke-test.sh "$IMAGE:$VERSION" "$IMAGE:$previous"
+          fi
+
       - name: Push the image
         if: steps.bump.outputs.needed == 'true'
         run: |
