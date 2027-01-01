@@ -63,8 +63,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.0.0"
             },
             "creationDate": "Sun, 13 Dec 2026 21:13:56 GMT",
-            "ts": "Sun, 13 Dec 2026 21:13:56 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.1.0": {
             "manifest": {
@@ -128,8 +128,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.1.0"
             },
             "creationDate": "Tue, 15 Dec 2026 06:43:45 GMT",
-            "ts": "Tue, 15 Dec 2026 06:43:45 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.2.0": {
             "manifest": {
@@ -193,8 +193,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.2.0"
             },
             "creationDate": "Wed, 16 Dec 2026 06:33:15 GMT",
-            "ts": "Wed, 16 Dec 2026 06:33:15 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.3.0": {
             "manifest": {
@@ -258,8 +258,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.3.0"
             },
             "creationDate": "Thu, 17 Dec 2026 06:33:47 GMT",
-            "ts": "Thu, 17 Dec 2026 06:33:47 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.4.0": {
             "manifest": {
@@ -323,8 +323,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.4.0"
             },
             "creationDate": "Fri, 18 Dec 2026 06:33:16 GMT",
-            "ts": "Fri, 18 Dec 2026 06:33:16 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.5.0": {
             "manifest": {
@@ -388,8 +388,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.5.0"
             },
             "creationDate": "Sat, 19 Dec 2026 06:32:32 GMT",
-            "ts": "Sat, 19 Dec 2026 06:32:32 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.6.0": {
             "manifest": {
@@ -453,8 +453,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.6.0"
             },
             "creationDate": "Sun, 20 Dec 2026 06:32:58 GMT",
-            "ts": "Sun, 20 Dec 2026 06:32:58 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.7.0": {
             "manifest": {
@@ -518,8 +518,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.7.0"
             },
             "creationDate": "Mon, 21 Dec 2026 06:44:18 GMT",
-            "ts": "Mon, 21 Dec 2026 06:44:18 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.8.0": {
             "manifest": {
@@ -583,8 +583,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.8.0"
             },
             "creationDate": "Tue, 22 Dec 2026 06:34:47 GMT",
-            "ts": "Tue, 22 Dec 2026 06:34:47 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.9.0": {
             "manifest": {
@@ -648,8 +648,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.9.0"
             },
             "creationDate": "Wed, 23 Dec 2026 06:35:05 GMT",
-            "ts": "Wed, 23 Dec 2026 06:35:05 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.10.0": {
             "manifest": {
@@ -713,8 +713,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.10.0"
             },
             "creationDate": "Thu, 24 Dec 2026 06:36:29 GMT",
-            "ts": "Thu, 24 Dec 2026 06:36:29 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.11.0": {
             "manifest": {
@@ -778,8 +778,8 @@
                 "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.11.0"
             },
             "creationDate": "Tue, 29 Dec 2026 06:35:26 GMT",
-            "ts": "Tue, 29 Dec 2026 06:35:26 GMT",
-            "publishState": "testing"
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
         },
         "1.12.0": {
             "manifest": {
@@ -844,6 +844,136 @@
             },
             "creationDate": "Wed, 30 Dec 2026 06:36:01 GMT",
             "ts": "Fri, 01 Jan 2027 20:28:16 GMT",
+            "publishState": "published"
+        },
+        "1.13.0": {
+            "manifest": {
+                "id": "io.github.jacobranson.fluxer",
+                "title": "Fluxer",
+                "tagline": "Chat, voice and video for communities",
+                "description": "Fluxer is an open-source chat platform for communities, with servers, channels,\ndirect messages, voice and video calls and screen sharing.\n\nThis is an unofficial package built on the official `ghcr.io/fluxerapp/fluxer`\nimage. It uses Cloudron's PostgreSQL, email, TURN and (optionally) single sign-on.\n",
+                "postInstallMessage": "To finish setup, open the app and enter the setup token, which you can print from\nthe app's Terminal with:\n\n```\nfluxerd setup-token\n```\n\nThe setup wizard asks whether people sign in with a username or an email\naddress. This can't be changed once the first account exists.\n\n<sso>\nCloudron users can sign in with the Cloudron button once the first admin\naccount exists.\n</sso>\n\nVoice and video need the two voice ports (TCP and UDP) open in your server's\nfirewall, in addition to Cloudron's own ports.\n",
+                "changelog": "* Update Fluxer to 2026.1231.44828\n",
+                "version": "1.13.0",
+                "upstreamVersion": "2026.1231.44828",
+                "website": "https://fluxer.com",
+                "documentationUrl": "https://docs.fluxer.com/operator/",
+                "packageUrl": "https://github.com/jacobranson/fluxer-cloudron",
+                "packagerName": "jacobranson",
+                "packagerUrl": "https://github.com/jacobranson",
+                "icon": "file://logo.png",
+                "iconUrl": "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/logo.png",
+                "mediaLinks": [
+                    "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/screenshots/1-show-and-tell.png",
+                    "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/screenshots/3-3d-printing.png",
+                    "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/screenshots/6-profile.png"
+                ],
+                "tags": [
+                    "chat",
+                    "voip",
+                    "video",
+                    "community"
+                ],
+                "manifestVersion": 2,
+                "minBoxVersion": "10.0.0",
+                "httpPort": 8080,
+                "healthCheckPath": "/_health",
+                "memoryLimit": 3221225472,
+                "optionalSso": true,
+                "addons": {
+                    "localstorage": {},
+                    "postgresql": {},
+                    "sendmail": {
+                        "supportsDisplayName": true
+                    },
+                    "turn": {},
+                    "oidc": {
+                        "loginRedirectUri": "/auth/sso/callback"
+                    }
+                },
+                "tcpPorts": {
+                    "VOICE_TCP_PORT": {
+                        "title": "Voice and video (TCP)",
+                        "description": "LiveKit WebRTC over TCP. Needed for calls.",
+                        "defaultValue": 7881
+                    }
+                },
+                "udpPorts": {
+                    "VOICE_UDP_PORT": {
+                        "title": "Voice and video (UDP)",
+                        "description": "LiveKit WebRTC over UDP. Needed for calls.",
+                        "defaultValue": 7882
+                    }
+                },
+                "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.13.0"
+            },
+            "creationDate": "Thu, 31 Dec 2026 06:36:27 GMT",
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
+            "publishState": "published"
+        },
+        "1.14.0": {
+            "manifest": {
+                "id": "io.github.jacobranson.fluxer",
+                "title": "Fluxer",
+                "tagline": "Chat, voice and video for communities",
+                "description": "Fluxer is an open-source chat platform for communities, with servers, channels,\ndirect messages, voice and video calls and screen sharing.\n\nThis is an unofficial package built on the official `ghcr.io/fluxerapp/fluxer`\nimage. It uses Cloudron's PostgreSQL, email, TURN and (optionally) single sign-on.\n",
+                "postInstallMessage": "To finish setup, open the app and enter the setup token, which you can print from\nthe app's Terminal with:\n\n```\nfluxerd setup-token\n```\n\nThe setup wizard asks whether people sign in with a username or an email\naddress. This can't be changed once the first account exists.\n\n<sso>\nCloudron users can sign in with the Cloudron button once the first admin\naccount exists.\n</sso>\n\nVoice and video need the two voice ports (TCP and UDP) open in your server's\nfirewall, in addition to Cloudron's own ports.\n",
+                "changelog": "* Update Fluxer to 2026.1231.64307\n",
+                "version": "1.14.0",
+                "upstreamVersion": "2026.1231.64307",
+                "website": "https://fluxer.com",
+                "documentationUrl": "https://docs.fluxer.com/operator/",
+                "packageUrl": "https://github.com/jacobranson/fluxer-cloudron",
+                "packagerName": "jacobranson",
+                "packagerUrl": "https://github.com/jacobranson",
+                "icon": "file://logo.png",
+                "iconUrl": "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/logo.png",
+                "mediaLinks": [
+                    "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/screenshots/1-show-and-tell.png",
+                    "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/screenshots/3-3d-printing.png",
+                    "https://raw.githubusercontent.com/jacobranson/fluxer-cloudron/main/screenshots/6-profile.png"
+                ],
+                "tags": [
+                    "chat",
+                    "voip",
+                    "video",
+                    "community"
+                ],
+                "manifestVersion": 2,
+                "minBoxVersion": "10.0.0",
+                "httpPort": 8080,
+                "healthCheckPath": "/_health",
+                "memoryLimit": 3221225472,
+                "optionalSso": true,
+                "addons": {
+                    "localstorage": {},
+                    "postgresql": {},
+                    "sendmail": {
+                        "supportsDisplayName": true
+                    },
+                    "turn": {},
+                    "oidc": {
+                        "loginRedirectUri": "/auth/sso/callback"
+                    }
+                },
+                "tcpPorts": {
+                    "VOICE_TCP_PORT": {
+                        "title": "Voice and video (TCP)",
+                        "description": "LiveKit WebRTC over TCP. Needed for calls.",
+                        "defaultValue": 7881
+                    }
+                },
+                "udpPorts": {
+                    "VOICE_UDP_PORT": {
+                        "title": "Voice and video (UDP)",
+                        "description": "LiveKit WebRTC over UDP. Needed for calls.",
+                        "defaultValue": 7882
+                    }
+                },
+                "dockerImage": "ghcr.io/jacobranson/fluxer-cloudron:1.14.0"
+            },
+            "creationDate": "Fri, 01 Jan 2027 06:36:38 GMT",
+            "ts": "Fri, 01 Jan 2027 21:33:50 GMT",
             "publishState": "published"
         },
         "1.14.1": {
