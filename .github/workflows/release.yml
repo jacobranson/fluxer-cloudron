@@ -87,7 +87,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.bump.outputs.needed == 'true'
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Add the version as testing
         if: steps.bump.outputs.needed == 'true'
