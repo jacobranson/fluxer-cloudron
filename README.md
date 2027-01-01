@@ -43,7 +43,8 @@ Everything is automated with GitHub Actions:
 
 1. **Release** (daily): if Fluxer has a newer release, `scripts/bump.py` updates the
    base image tag and bumps the package's minor version. The image is built for amd64,
-   started the way Cloudron would start it by `scripts/smoke-test.sh`, pushed to
+   started the way Cloudron would start it by `scripts/smoke-test.sh`, both as a fresh install
+   and as an update from the last published version, pushed to
    `ghcr.io/jacobranson/fluxer-cloudron`, and added to `CloudronVersions.json` as **testing**.
 2. **Promote** (daily): `scripts/promote.py` picks the newest testing version that has been
    out for at least two days and marks it **published**. Installs following the versions URL
@@ -52,7 +53,10 @@ Everything is automated with GitHub Actions:
 Both workflows can be run by hand from the Actions tab: Release takes a specific Fluxer
 version, Promote a shorter soak time.
 
-To withdraw a bad release: `cloudron versions revoke --version <version>`, then commit and push
+To keep a bad testing version from being published, add it to `blocked-versions.txt` on `main`.
+Later versions aren't blocked, so list each one that has the problem.
+
+To withdraw a published release: `cloudron versions revoke --version <version>`, then commit and push
 `CloudronVersions.json`. Installs that already updated keep running; Cloudron backed them up
 before the update.
 
