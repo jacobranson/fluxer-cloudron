@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.pick.outputs.version != ''
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Publish it
         if: steps.pick.outputs.version != ''
@@ -49,7 +49,7 @@ jobs:
           VERSION: ${{ steps.pick.outputs.version }}
         run: |
           npm install -g "$CLOUDRON_CLI"
-          cloudron versions update --version "$VERSION" --state published
+          python3 scripts/publish.py "$VERSION"
           cloudron versions verify
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
