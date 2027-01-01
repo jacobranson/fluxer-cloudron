@@ -1,3 +1,0 @@
-# Package versions that Promote must never publish, one per line, such as:
-#   1.2.3  # calls drop after a minute
-# This only holds back testing versions. To withdraw a published one, see the README.
